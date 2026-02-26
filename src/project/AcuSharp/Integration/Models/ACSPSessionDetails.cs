@@ -24,7 +24,7 @@
         /// The company name used in the login scope. 
         /// If not set, it should default to the current or first available company.
         /// </summary>
-        public string CompanyName { get; } = !string.IsNullOrWhiteSpace(companyName) ? companyName : throw new ArgumentNullException(nameof(companyName));
+        public string CompanyName { get; } = companyName;
 
         /// <summary>
         /// The branch ID to associate with the session.

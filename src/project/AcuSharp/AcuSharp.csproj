@@ -78,12 +78,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Abstraction\ACSPAuditableDAC.cs" />
+    <Compile Include="Abstractions\ACSPAuditableDAC.cs" />
     <Compile Include="GlobalSuppressions.cs" />
+    <Compile Include="Exceptions\ACSPWebhookException.cs" />
     <Compile Include="Integration\ACSPRestSharp.cs" />
     <Compile Include="Integration\Models\ACSPSessionDetails.cs" />
     <Compile Include="Integration\ACSPWebhookHandlerWithLoginScope.cs" />
-    <Compile Include="Extension\ACSPExtensions.cs" />
+    <Compile Include="Extensions\ACSPExtensions.cs" />
     <Compile Include="GlobalUsings.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
