@@ -26,26 +26,37 @@
         /// <summary>
         /// Main entry point to handle the webhook request.
         /// Automatically wraps the logic in a <see cref="PXLoginScope"/> using the provided credentials.
+        /// <para>Throw an <see cref="ACSPWebhookException"/> exception if something went wrong 
+        /// to ensure the required response message with the required status code was sent.</para>
         /// </summary>
         /// <param name="context">The webhook context data.</param>
         /// <param name="cancellationToken">Cancellation token for the async operation.</param>
         public Task HandleAsync(WebhookContext context, CancellationToken cancellationToken)
         {
-            EnsureRequestIsSecure(context, cancellationToken);
-            using var loginScope = CreateLoginScope();
-            SetRequiredSessionDetails();
-            return ProcessWebhookAsync(context, cancellationToken, loginScope);
+            try
+            {
+                EnsureRequestIsSecure(context, cancellationToken);
+                using var loginScope = CreateLoginScope();
+                SetRequiredSessionDetails();
+                return ProcessWebhookAsync(context, cancellationToken, loginScope);
+            }
+            catch (ACSPWebhookException ex)
+            {
+                ex.ReturnResponse(context);
+                return Task.CompletedTask;
+            }
         }
 
         /// <summary>
         /// Ensures that the incoming webhook request is secure and authorized.
         /// Implement this method to enforce security validations such as verifying signatures,
         /// event authenticity, or custom authorization rules.
-        /// Throw an exception if the request fails any security check.
+        /// <para>
+        /// Throw an <see cref="ACSPWebhookException"/> exception if the request fails any security check.
+        /// </para>
         /// </summary>
         /// <param name="context">The webhook context containing the incoming request data.</param>
         /// <param name="cancellationToken">Token used to observe cancellation requests.</param>
-        /// You may inspect it if necessary, but do not dispose it manually.
         protected abstract void EnsureRequestIsSecure(WebhookContext context, CancellationToken cancellationToken);
 
         /// <summary>
